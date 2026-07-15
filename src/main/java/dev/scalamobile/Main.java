@@ -39,6 +39,9 @@ public class Main extends AbstractMojo {
     @Parameter(defaultValue = "false")
     private boolean forceDownload;
 
+    @Parameter(defaultValue = "true")
+    private boolean onlineMode;
+
     @Parameter(
             defaultValue = "${project}",
             readonly = true,
@@ -63,7 +66,7 @@ public class Main extends AbstractMojo {
 
 
         createEula();
-
+        setOnlineMode(onlineMode);
 
         File pluginJar = project.getArtifact().getFile();
 
@@ -135,6 +138,30 @@ public class Main extends AbstractMojo {
         } catch (IOException e) {
             throw new MojoExecutionException(
                     "Could not create eula.txt",
+                    e
+            );
+        }
+    }
+    private void setOnlineMode(boolean onlineMode) throws MojoExecutionException {
+        Path serverProperties = Paths.get("server/server.properties");
+        try {
+            Files.createDirectories(serverProperties.getParent());
+            try (PrintWriter writer =
+                         new PrintWriter(
+                                 Files.newBufferedWriter(
+                                         serverProperties,
+                                         StandardCharsets.UTF_8
+                                 )
+                         )) {
+                writer.println("online-mode=" +  onlineMode);
+
+            }
+            getLog().info(
+                    "EULA accepted"
+            );
+        } catch (IOException e) {
+            throw new MojoExecutionException(
+                    "Could not create server.properties",
                     e
             );
         }

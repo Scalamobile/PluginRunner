@@ -28,6 +28,8 @@ public class StartWithoutPackageMojo extends AbstractMojo {
     private MavenProject project;
     @Parameter(defaultValue = "false")
     private boolean acceptEula;
+    @Parameter(defaultValue = "true")
+    private boolean onlineMode;
 
 
 
@@ -44,6 +46,7 @@ public class StartWithoutPackageMojo extends AbstractMojo {
                             serverVersion
                     );
             createEula();
+            setOnlineMode(onlineMode);
             File pluginJar = findPluginJar();
             Path plugins =
                     Paths.get("server/plugins");
@@ -133,5 +136,29 @@ public class StartWithoutPackageMojo extends AbstractMojo {
             );
         }
         return jars[0];
+    }
+    private void setOnlineMode(boolean onlineMode) throws MojoExecutionException {
+        Path serverProperties = Paths.get("server/server.properties");
+        try {
+            Files.createDirectories(serverProperties.getParent());
+            try (PrintWriter writer =
+                         new PrintWriter(
+                                 Files.newBufferedWriter(
+                                         serverProperties,
+                                         StandardCharsets.UTF_8
+                                 )
+                         )) {
+                writer.println("online-mode=" +  onlineMode);
+
+            }
+            getLog().info(
+                    "EULA accepted"
+            );
+        } catch (IOException e) {
+            throw new MojoExecutionException(
+                    "Could not create server.properties",
+                    e
+            );
+        }
     }
 }

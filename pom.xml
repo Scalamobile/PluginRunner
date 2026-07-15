@@ -13,7 +13,6 @@
         Do you develop Minecraft plugins and are tired of manually copying a freshly compiled JAR to a local or online server every time you want to test it?
         PluginRunner solves this problem by automatically creating a ready-to-use Minecraft server environment and copying your compiled plugin directly into it. No more repetitive setup steps, just build your plugin and start testing.
     </description>
-    <url>https://scalamobile.dev</url>
     <licenses>
         <license>
             <name>MIT License</name>
@@ -29,6 +28,14 @@
             <organizationUrl>https://scalamobile.dev</organizationUrl>
         </developer>
     </developers>
+
+    <url>https://github.com/Scalamobile/PluginRunner</url>
+
+    <scm>
+        <connection>scm:git:https://github.com/Scalamobile/PluginRunner.git</connection>
+        <developerConnection>scm:git:https://github.com/Scalamobile/PluginRunner.git</developerConnection>
+        <url>https://github.com/Scalamobile/PluginRunner</url>
+    </scm>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
